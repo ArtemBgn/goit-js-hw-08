@@ -63,15 +63,41 @@ const images = [
     description: 'Lighthouse Coast Sea',
   },
 ];
-/*
-<li class="gallery-item">
-  <a class="gallery-link" href="large-image.jpg">
-    <img
-      class="gallery-image"
-      src="small-image.jpg"
-      data-source="large-image.jpg"
-      alt="Image description"
-    />
-  </a>
-</li>
-*/
+
+const liItems = [];
+for (let i = 0; i < images.length; i++) {
+  const liItem = document.createElement('li');
+  const aItem = document.createElement('a');
+  const imgItem = document.createElement('img');
+
+  liItem.className += ' gallery-item';
+  aItem.className += ' gallery-link';
+  imgItem.className += ' gallery-image';
+
+  aItem.href = images[i].original;
+
+  imgItem.src = images[i].preview;
+  imgItem.alt = images[i].description;
+  imgItem.dataset.source = images[i].original;
+
+  aItem.append(imgItem);
+  liItem.append(aItem);
+  liItems.push(liItem);
+}
+
+const galImg = document.querySelector('ul.gallery');
+galImg.append(...liItems);
+
+galImg.addEventListener('click', event => {
+  event.preventDefault();
+  if (event.target.nodeName !== 'IMG') {
+    return 0;
+  }
+  basicLightbox
+    .create(
+      `
+      <img src="${event.target.dataset.source}" width="800" height="600">
+      `,
+    )
+    .show();
+});
